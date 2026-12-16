@@ -613,3 +613,27 @@ html { scroll-behavior: smooth; }
 .cursor-pill.is-on { opacity: 1; } .cursor-pill.is-on span { transform: none; }
 .cursor-pill.is-dark { background: #0f1115; color: #fff; }
 @media (hover: hover) and (pointer: fine) { .has-pill .proj__media, .has-pill .proj__media * { cursor: none; } }
+
+/* ---------- v10: FreeView card, popcorn jumps out on hover ---------- */
+.proj--wide .proj__media--popcorn { padding-bottom: 0; align-items: end; min-height: 420px; }
+.proj__media--popcorn .phone { z-index: 1; }
+.phone__screen--cinema { background: radial-gradient(90% 55% at 50% 32%, rgba(255,182,39,.5), transparent 70%), radial-gradient(80% 45% at 50% 105%, rgba(232,55,44,.5), transparent 70%), #14100c; }
+.proj__media--popcorn .phone { width: min(240px, 60%); }
+.phone__screen--cinema .phone__icon { height: auto; box-shadow: 0 16px 40px rgba(255,182,39,.4); }
+.popcorn i { position: absolute; left: 50%; bottom: 42%; width: 30px; height: 26px; margin-left: -15px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 66% 34%, #ffe2a0 0 3px, transparent 4px), radial-gradient(circle at 30% 62%, #fff8e6 0 10px, transparent 11px), radial-gradient(circle at 68% 60%, #fff8e6 0 10px, transparent 11px), radial-gradient(circle at 50% 34%, #fff8e6 0 9px, transparent 10px);
+  filter: drop-shadow(0 4px 6px rgba(60,35,0,.28)); }
+.popcorn i:nth-child(1) { --x: -210px; --y: -120px; --r: -200deg; }
+.popcorn i:nth-child(2) { --x: 205px; --y: -140px; --r: 220deg; --d: .06s; }
+.popcorn i:nth-child(3) { --x: -150px; --y: -205px; --r: -140deg; --d: .12s; }
+.popcorn i:nth-child(4) { --x: 150px; --y: -215px; --r: 160deg; --d: .03s; }
+.popcorn i:nth-child(5) { --x: -235px; --y: -10px; --r: -260deg; --d: .16s; }
+.popcorn i:nth-child(6) { --x: 230px; --y: -25px; --r: 250deg; --d: .2s; }
+.popcorn i:nth-child(7) { --x: -175px; --y: 60px; --r: -300deg; --d: .09s; }
+.popcorn i:nth-child(8) { --x: 180px; --y: 70px; --r: 280deg; --d: .14s; }
+@media (prefers-reduced-motion: no-preference) {
+  .proj:hover .popcorn i { animation: popcorn .9s var(--d, 0s) cubic-bezier(.2,.9,.3,1) forwards; }
+}
+@keyframes popcorn { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; } 100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+/* Touch screens and reduced motion have no hover, so the popcorn is already out. */
+@media (hover: none), (prefers-reduced-motion: reduce) { .popcorn i { opacity: 1; transform: translate(calc(var(--x) * .72), var(--y)) rotate(var(--r)); } }
